@@ -1,0 +1,42 @@
+
+```{r}
+# install.packages("rgbif")
+library(rgbif)
+library(tidyverse)
+library(sf)
+library(tmap)
+```
+
+```{r}
+key <- name_backbone("Ursus")$usageKey
+
+# Find occurrences for 2025 year
+res <- occ_search(
+  taxonKey = key,
+  year = 2025,
+  gadmGid = "USA.2_1",
+  hasCoordinate = TRUE,
+  limit = 1900
+)
+
+# Extract the dataframe
+bears <- res$data
+
+bears_sf <- st_as_sf(bears, coords=c("decimalLongitude", "decimalLatitude"), crs = 4326) |> 
+    st_transform(26931)
+```
+
+
+```{r}
+states <- st_read('week10/data/tl_2025_us_state/tl_2025_us_state.shp')
+alaska <- states |> 
+    filter(NAME == 'Alaska') |> 
+    st_transform(26931)
+```
+
+```{r}
+tm_shape(alaska) +
+    tm_borders() +
+tm_shape(bears_sf) +
+    tm_dots(fill='name')
+```
