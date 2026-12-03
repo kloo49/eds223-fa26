@@ -1,0 +1,28 @@
+## Set up
+
+```{r}
+library(terra)
+library(tmap)
+library(tidyverse)
+library(kableExtra)
+```
+
+## Data
+
+```{r}
+
+```
+
+## Metadata exploration
+
+1. Which satellite and sensor collected this image?
+*Satellite: LANDSAT_8. Sensor: OLI_TIRS*
+2. What date and time (UTC) was the image acquired?
+*2026-10-15*
+3. The EARTH_SUN_DISTANCE is ~0.997 AU. Is Earth closer to or farther from the Sun than average on this date? What does this mean for the amount of incoming solar radiation?
+*0.9971400. Earth is further from the Sun than average.*
+4. Write out the complete scaling equation for Band 4 (Red) using the values you find in `LEVEL2_SURFACE_REFLECTANCE_PARAMETERS`.
+
+5. What is the CLOUD_COVER_LAND percentage? Would you consider this scene suitable for analysis? What cloud cover threshold would you set when searching for usable Landsat scenes, and why?
+
+6. Check SATURATION_BAND_4 and SATURATION_BAND_5. If a band is marked Y, what does that mean for the pixel values in that band? How could saturation affect a spectral index like NDVI that uses both bands?
